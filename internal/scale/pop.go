@@ -54,7 +54,7 @@ func Pop(client *redis.Client) {
 func MultiPop(client *redis.Client, threads int) {
 	var wg sync.WaitGroup
 	fmt.Printf("Starting %d threads.\n", threads)
-	for i := 0; i <= threads; i++ {
+	for i := 0; i < threads; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
